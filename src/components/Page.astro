@@ -4,10 +4,10 @@ import Layout from '#outback/components/Layout.astro';
 import Fonts from './Fonts.astro';
 import '../styles/blog.css';
 import { site } from '../site.mjs';
-const { title, description = site.tagline, type = 'website', bodyClass = '' } = Astro.props;
+const { title, description = site.tagline, type = 'website', bodyClass = '', image } = Astro.props;   // image: this page's link preview
 ---
 <Layout title={title} description={description} palette={site.palette} fonts={site.fonts} measure={site.measure}
-  cursor={site.cursor} icon={site.icon} preview={{ ...site.preview, type }} bodyClass={`blog ${bodyClass}`}>
+  cursor={site.cursor} icon={site.icon} preview={{ ...site.preview, type, ...(image && { image }) }} bodyClass={`blog ${bodyClass}`}>
   <Fonts slot="head" />
   <slot />
 </Layout>

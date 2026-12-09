@@ -6,19 +6,32 @@ the Markdown, the maths (MathJax, rendered at build time), the cursor and the ke
 
 ## Writing a post
 
-Add `posts/<name>.md`; it is published at `/<name>`.
+A post is `posts/<name>.md`, or a folder `posts/<name>/index.md` with its images beside it.
+Either way it is published at `/<name>`. The folder keeps a post's things together:
+
+```
+posts/
+  ball-on-a-ramp/
+    index.md          → /ball-on-a-ramp
+    ramp.png          ![The ramp](ramp.png)
+  hats.md             → /hats
+```
 
 ```markdown
 ---
 title: The ball on the ramp
 subtitle: Why the first problem in mechanics is the logo   # optional
 date: 2026-12-02
-cover: ./ramp.png        # optional; without it the post gets one of 15 generated covers
+cover: ramp.png          # optional, relative to the post
 draft: true              # optional; drafts show in `npm run dev` only
 ---
 ```
 
-Images go next to the post. Maths is `$…$` and `$$…$$`, including `\xymatrix`.
+The cover is `cover:` if given, otherwise the first image in the post (which then is not repeated
+above the post), otherwise one of 15 generated covers. `cover: generated` asks for a generated
+one even when the post has images. The cover is also the post's link preview (unless it is an SVG).
+
+Maths is `$…$` and `$$…$$`, including `\xymatrix`.
 `**<u>Definition:</u>**`, `***Proof:***` and friends become statements, as in the Notebook.
 The posts in `posts/` now are samples: replace them.
 

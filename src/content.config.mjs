@@ -1,12 +1,14 @@
-// Posts: one Markdown file each in posts/ (images next to them). Front matter:
-//   title, subtitle (optional), date, cover (optional image path, relative to the post), draft (optional)
+// Posts: posts/<name>.md, or posts/<name>/index.md with its images in the same folder; either way
+// it is published at /<name>. Front matter: title, subtitle (optional), date, cover (optional: an
+// image path relative to the post, or "generated"; without it the post's first image is used),
+// draft (optional)
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 export const collections = {
   posts: defineCollection({
-    loader: glob({ base: './posts', pattern: '**/*.md' }),
+    loader: glob({ base: './posts', pattern: '**/*.md', generateId: ({ entry }) => entry.replace(/\.md$/i, '').replace(/\/index$/i, '') }),
     schema: z.object({
       title: z.string(),
       subtitle: z.string().optional(),
