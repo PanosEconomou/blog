@@ -1,0 +1,12 @@
+---
+import Page from '../components/Page.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Content } from '../../about.md';
+import { site } from '../site.mjs';
+---
+<Page title={`About · ${site.name}`}>
+  <Header here="About" />
+  <main class="note post about"><header class="post-head"><h1>About</h1></header><Content /></main>
+  <Footer />
+</Page>

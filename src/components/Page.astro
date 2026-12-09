@@ -1,0 +1,13 @@
+---
+// Every page: outback's Layout with the brand's colours, fonts and cursor.
+import Layout from '#outback/components/Layout.astro';
+import Fonts from './Fonts.astro';
+import '../styles/blog.css';
+import { site } from '../site.mjs';
+const { title, description = site.tagline, type = 'website', bodyClass = '' } = Astro.props;
+---
+<Layout title={title} description={description} palette={site.palette} fonts={site.fonts} measure={site.measure}
+  cursor={site.cursor} icon={site.icon} preview={{ ...site.preview, type }} bodyClass={`blog ${bodyClass}`}>
+  <Fonts slot="head" />
+  <slot />
+</Layout>

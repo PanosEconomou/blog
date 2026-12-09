@@ -1,0 +1,111 @@
+---
+// Every post, newest first, grouped by year, with a search over titles and full text.
+import Page from '../components/Page.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Cover from '../components/Cover.astro';
+import { summarize } from '#outback/summary';
+import { getPosts } from '../posts.mjs';
+import { site, byline } from '../site.mjs';
+
+const posts = await getPosts();
+// plain words for the search: no Markdown, HTML or TeX commands
+const words = (md = '') => md.replace(/<[^>]+>/g, ' ').replace(/\\[a-zA-Z]+/g, ' ').replace(/[#*_`$>{}[\]()|\\^~=]/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+const years = [];
+for (const p of posts) {
+  const y = p.data.date.getUTCFullYear();
+  if (years.at(-1)?.year !== y) years.push({ year: y, posts: [] });
+  years.at(-1).posts.push({ ...p, blurb: summarize(p.body || '', 300), text: words(`${p.data.title} ${p.data.subtitle || ''} ${p.body || ''}`) });
+}
+---
+<Page title={`Archive · ${site.name}`} description={`Every post on ${site.name}, newest first.`}>
+  <Header here="Archive" />
+  <main class="archive">
+    <header class="archive-head">
+      <h1>Archive</h1>
+      <label class="find" data-ink-surface>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="find" type="search" placeholder="Search posts" autocomplete="off" aria-label="Search posts" />
+        <kbd>/</kbd>
+      </label>
+      <p class="count" id="found" aria-live="polite">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</p>
+    </header>
+    {years.map(({ year, posts }) => (
+      <section class="year" data-year>
+        <h2>{year}</h2>
+        <ol>
+          {posts.map((p) => (
+            <li class="entry" data-title={`${p.data.title} ${p.data.subtitle || ''}`.toLowerCase()} data-text={p.text}>
+              <a href={p.url}>
+                <Cover cover={p.cover} class="thumb" />
+                <div>
+                  <h3 data-blob="wide">{p.data.title}</h3>
+                  {p.data.subtitle && <p class="sub">{p.data.subtitle}</p>}
+                  {p.blurb && <p class="blurb">{p.blurb}</p>}
+                  <p class="by">{byline(p.data.date, { year: true })}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <p class="none" id="none" hidden>Nothing matches “<span></span>”. The search looks through titles and the full text of every post.</p>
+  </main>
+  <Footer />
+</Page>
+
+<script>
+  import { fuzzy } from '../../outback/client/fuzzy.js';
+  const input = document.getElementById('find') as HTMLInputElement;
+  const entries = [...document.querySelectorAll<HTMLElement>('.entry')];
+  const found = document.getElementById('found')!, none = document.getElementById('none')!;
+  const total = entries.length, plural = (n: number) => `${n} ${n === 1 ? 'post' : 'posts'}`;
+  // typo-tolerant matching against the words of each post: a query word hits a word in the text if
+  // it is in it, or within one typo of it (two for words of 7+ letters; none under 5), counting
+  // prefixes as you type. Swapping two neighbouring letters counts as one typo.
+  const lev = (a: string, b: string, max: number) => {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let pp: number[] = [], prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let low = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], pp[j - 2] + 1);
+        low = Math.min(low, cur[j]);
+      }
+      if (low > max) return max + 1;
+      pp = prev; prev = cur;
+    }
+    return prev[b.length];
+  };
+  const vocab = new Map(entries.map((e) => [e, [...new Set((e.dataset.text || '').split(' ').filter((w) => w.length > 1))]]));
+  function wordHit(term: string, e: HTMLElement) {
+    if ((e.dataset.text || '').includes(term)) return true;
+    const max = term.length >= 7 ? 2 : term.length >= 5 ? 1 : 0;
+    if (!max) return false;
+    return vocab.get(e)!.some((w) => lev(w, term, max) <= max || (w.length > term.length && lev(w.slice(0, term.length), term, max) <= max));
+  }
+  function run() {
+    const q = input.value.trim().toLowerCase();
+    const terms = q.split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const e of entries) {
+      // a title that fuzzy-matches, or every word found (allowing typos) in the post
+      const hit = !q || fuzzy(e.dataset.title || '', q) || terms.every((t) => wordHit(t, e));
+      e.hidden = !hit; if (hit) shown++;
+    }
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((y) => { y.hidden = !y.querySelector('.entry:not([hidden])'); });
+    found.textContent = q ? `${shown} of ${plural(total)}` : plural(total);
+    none.hidden = shown > 0; none.querySelector('span')!.textContent = input.value.trim();
+  }
+  input.addEventListener('input', run);
+  // / jumps to the search from anywhere on the page
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, [contenteditable]')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); input.focus(); input.select();
+  }, { capture: true });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (input.value) { input.value = ''; run(); } else input.blur(); } });
+</script>

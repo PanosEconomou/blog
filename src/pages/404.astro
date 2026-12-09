@@ -1,0 +1,16 @@
+---
+import Page from '../components/Page.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { covers } from '../covers.mjs';
+import { site } from '../site.mjs';
+---
+<Page title={`Not here · ${site.name}`}>
+  <Header />
+  <main class="note post missing">
+    <div class="cover-box small" data-ink-surface><svg class="cover generated" viewBox="0 0 1600 900" aria-hidden="true" set:html={covers[4]} /></div>
+    <header class="post-head"><h1>Nothing here</h1><p class="sub">The ball rolled off. That address doesn't lead to a post.</p></header>
+    <p><a href="/">Back to the front page</a></p>
+  </main>
+  <Footer />
+</Page>

@@ -1,0 +1,11 @@
+---
+// A post's cover: its own image, or one of the generated pill-and-disc compositions. The box is an
+// opaque surface, so the liquid cursor is drawn on top of it rather than behind it.
+import { covers } from '../covers.mjs';
+const { cover, alt = '', class: cls = '' } = Astro.props;
+---
+<div class:list={['cover-box', cls]} data-ink-surface>
+  {cover.src
+    ? <img class="cover" src={cover.src} alt={alt} loading="lazy" decoding="async" />
+    : <svg class="cover generated" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={covers[cover.generated]} />}
+</div>

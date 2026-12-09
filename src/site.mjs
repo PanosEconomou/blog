@@ -1,0 +1,34 @@
+// Site-wide settings for the blog.
+export const site = {
+  name: 'Symmetry Break-in',
+  url: 'https://blog.panos.wiki',
+  author: 'Pano',
+  tagline: "Hi, I'm Panos! I do physics and math!",
+  notes: 'https://notes.panos.wiki',
+  // the brand's colours as [light, dark]; outback's tokens get the same names everywhere
+  palette: {
+    bg: ['#f4efe4', '#1b1f17'], card: ['#f4efe4', '#20251c'], wash: ['#eae2d2', '#262c21'],
+    line: ['#d9d0be', '#363d2e'], 'line-strong': ['#b3a993', '#59614c'],
+    ink: ['#26301f', '#ebe5d6'], mute: ['#6b6658', '#a9a491'],
+    accent: ['#5f6f45', '#a4b382'], 'on-accent': ['#f4efe4', '#1b1f17'],
+    scrim: ['rgba(244,239,228,.82)', 'rgba(27,31,23,.82)'],
+  },
+  fonts: {
+    display: '"Gloock", Georgia, serif',
+    text: '"Spectral", Georgia, serif',
+    mono: '"Roboto Mono Variable", "Roboto Mono", ui-monospace, monospace',
+  },
+  measure: { text: '38rem', wide: '880px' },
+  cursor: { wobble: 0.75, drag: 0.55, speed: 2 },
+  icon: { svg: '/favicon.svg', png: '/apple-touch-icon.png' },
+  preview: { image: '/og.png', siteName: 'Symmetry Break-in' },
+  math: { font: 'stix2', macros: { R: '\\mathbb{R}', C: '\\mathbb{C}', Z: '\\mathbb{Z}' } },
+};
+
+// short dates in the brand's byline style: DEC 5, with the year when it isn't this year
+export function byline(date, { year = false } = {}) {
+  const d = new Date(date), now = new Date();
+  const m = d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
+  const showYear = year || d.getUTCFullYear() !== now.getUTCFullYear();
+  return `${m} ${d.getUTCDate()}${showYear ? ', ' + d.getUTCFullYear() : ''}`;
+}

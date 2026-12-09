@@ -1,0 +1,14 @@
+---
+import Mark from './Mark.astro';
+import Wordmark from './Wordmark.astro';
+// big: the home page masthead (mark left, name centred, nav under it); otherwise a slim bar
+const { big = false, here = '' } = Astro.props;
+const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
+---
+<header class:list={['masthead', { big }]}>
+  <a class="home-mark" href="/" aria-label="Symmetry Break-in, home"><Mark size={big ? 64 : 42} /></a>
+  {big ? <h1 class="name"><Wordmark /></h1> : <a class="name" href="/"><Wordmark /></a>}
+  <nav aria-label="Site">
+    {nav.map(([label, href]) => <a href={href} aria-current={here === label ? 'page' : undefined}>{label}</a>)}
+  </nav>
+</header>
