@@ -39,7 +39,7 @@ for (const p of posts) {
               <a href={p.url}>
                 <Cover cover={p.cover} class="thumb" />
                 <div>
-                  <h3 data-blob="wide">{p.data.title}</h3>
+                  <h3 data-lure>{p.data.title}</h3>
                   {p.data.subtitle && <p class="sub">{p.data.subtitle}</p>}
                   {p.blurb && <p class="blurb">{p.blurb}</p>}
                   <p class="by">{byline(p.data.date, { year: true })}</p>

@@ -1,10 +1,13 @@
 ---
 // The ball on a ramp (from the design system): fern ramp at -17°, moss ball resting on it.
+// The ramp and the ball are separate groups so the menu button can move them (Header.astro).
 const { size = 40, label } = Astro.props;
 ---
 <svg class="mark" width={size} height={size} viewBox="0 0 100 100" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
-  <g transform="translate(50 59) rotate(-17)">
-    <rect class="fern" x="-33.5" y="-7" width="67" height="14" rx="7" />
-    <circle class="moss" cx="13" cy="-18" r="11" />
+  <g transform="translate(50 59)">
+    <g class="ramp" transform="rotate(-17)">
+      <rect class="fern" x="-33.5" y="-7" width="67" height="14" rx="7" />
+      <g class="ball"><circle class="moss" cx="13" cy="-18" r="11" /></g>
+    </g>
   </g>
 </svg>

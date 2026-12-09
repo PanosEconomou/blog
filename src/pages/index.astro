@@ -14,7 +14,7 @@ const [feature, ...rest] = await getPosts();
     <section class="feature">
       <a class="feature-art" href={feature.url} tabindex="-1" aria-hidden="true"><Cover cover={feature.cover} /></a>
       <a class="feature-card" href={feature.url} data-ink-surface>
-        <h2 data-blob="wide">{feature.data.title}</h2>
+        <h2 data-lure>{feature.data.title}</h2>
         {feature.data.subtitle && <p class="sub">{feature.data.subtitle}</p>}
         <p class="by">{byline(feature.data.date)} <span aria-hidden="true">•</span> {site.author.toUpperCase()}</p>
         <span class="go" aria-hidden="true" data-pull><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -30,7 +30,7 @@ const [feature, ...rest] = await getPosts();
             <a class="post-row" href={p.url}>
               <Cover cover={p.cover} />
               <div>
-                <h3 data-blob="wide">{p.data.title}</h3>
+                <h3 data-lure>{p.data.title}</h3>
                 {p.data.subtitle && <p class="sub">{p.data.subtitle}</p>}
                 <p class="by">{byline(p.data.date)} <span aria-hidden="true">•</span> {site.author.toUpperCase()}</p>
               </div>
@@ -38,6 +38,7 @@ const [feature, ...rest] = await getPosts();
           </li>
         ))}
       </ol>
+      <p class="all"><a href="/archive">All posts <span aria-hidden="true">→</span></a></p>
     </section>
   )}
   <Footer />

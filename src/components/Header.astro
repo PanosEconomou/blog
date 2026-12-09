@@ -1,14 +1,101 @@
 ---
 import Mark from './Mark.astro';
 import Wordmark from './Wordmark.astro';
-// big: the home page masthead (mark left, name centred, nav under it); otherwise a slim bar
+import { site } from '../site.mjs';
+// big: the home page masthead (name centred); otherwise a slim bar. The mark is the menu button.
 const { big = false, here = '' } = Astro.props;
 const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
 ---
 <header class:list={['masthead', { big }]}>
-  <a class="home-mark" href="/" aria-label="Symmetry Break-in, home"><Mark size={big ? 64 : 42} /></a>
+  <button class="home-mark" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-pull>
+    <Mark size={big ? 64 : 44} />
+  </button>
   {big ? <h1 class="name"><Wordmark /></h1> : <a class="name" href="/"><Wordmark /></a>}
-  <nav aria-label="Site">
-    {nav.map(([label, href]) => <a href={href} aria-current={here === label ? 'page' : undefined}>{label}</a>)}
+  <nav id="site-menu" class="menu" aria-label="Site" data-ink-surface hidden>
+    <ul>
+      {nav.map(([label, href]) => <li><a href={href} aria-current={here === label ? 'page' : undefined}>{label}</a></li>)}
+    </ul>
+    <p class="menu-more"><a href="/rss.xml">RSS</a><a href={site.notes}>Notebook</a></p>
   </nav>
 </header>
+
+<script>
+  // The mark is a ball on a ramp, and it behaves like one. Hovering rocks the ramp a little and the
+  // ball hops slowly (the cursor's ink has engulfed it by then); a click gives it a real kick
+  // (gravity, bounces that lose half their speed) and the ink pours out into the menu. Open, the
+  // ramp settles level. Without the ink cursor (phones, reduced motion) the menu is a plain moss
+  // sheet that opens from the mark.
+  const btn = document.querySelector<HTMLButtonElement>('.home-mark')!;
+  const menu = document.getElementById('site-menu')!;
+  const ramp = btn.querySelector('.ramp')!, ball = btn.querySelector('.ball')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const TILT = -17;
+  let hover = 0, hoverTo = 0, t = 0;             // hover amount, eased; time for the rocking
+  let ang = TILT, av = 0, angTo = TILT;          // ramp angle (deg), on a spring
+  let y = 0, vy = 0;                             // the ball's height above the ramp, its velocity
+  const G = 900, E = 0.5;                        // gravity (units/s²), restitution
+  let running = false, last = 0;
+
+  function frame(now: number) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now; t += dt;
+    hover += (hoverTo - hover) * Math.min(1, dt * 6);
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    angTo = (open ? 0 : TILT) + (open ? 0 : 3 * hover * Math.sin(t * 2 * Math.PI / 2.4));
+    av += ((angTo - ang) * 90 - av * 9) * dt; ang += av * dt;
+    // a slow hop while hovered, only when the ball is resting
+    if (hover > 0.5 && y === 0 && vy === 0 && !open) vy = 95;
+    if (y > 0 || vy !== 0) {
+      vy -= G * dt; y += vy * dt;
+      if (y <= 0) { y = 0; vy = -vy * E; if (vy < 40) vy = 0; }
+    }
+    ramp.setAttribute('transform', `rotate(${ang.toFixed(2)})`);
+    ball.setAttribute('transform', `translate(0 ${(-y).toFixed(2)})`);
+    const settled = hover < 0.01 && Math.abs(ang - angTo) < 0.05 && Math.abs(av) < 0.05 && y === 0 && vy === 0;
+    if (settled) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  const go = () => { if (still || running) return; running = true; last = performance.now(); requestAnimationFrame(frame); };
+
+  btn.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hoverTo = 1; go(); } });
+  btn.addEventListener('pointerleave', () => { hoverTo = 0; go(); });
+
+  const ink = () => document.documentElement.classList.contains('ink-cursor');
+  let closing = 0;
+  function closed() {
+    if (menu.classList.contains('open')) return;
+    clearTimeout(closing);
+    menu.hidden = true; btn.classList.remove('closing');
+    btn.removeAttribute('data-lure'); btn.setAttribute('data-pull', '');   // engulfable again
+  }
+  addEventListener('outback:pool-gone', closed);
+  function setOpen(open: boolean, focus = false) {
+    if (open === (btn.getAttribute('aria-expanded') === 'true')) return;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      clearTimeout(closing); btn.classList.remove('closing');
+      vy = 260; av -= 160; go();                 // the kick: a high bounce and the ramp jolts
+      btn.removeAttribute('data-pull'); btn.setAttribute('data-lure', '');   // inside the pool now
+      menu.hidden = false;
+      dispatchEvent(new CustomEvent('outback:pool', { detail: { el: menu, from: btn, radius: 26 } }));
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('open')));
+      if (focus) menu.querySelector('a')?.focus();
+    } else {
+      av += 120; go();
+      menu.classList.remove('open'); btn.classList.add('closing');
+      dispatchEvent(new CustomEvent('outback:pool'));
+      closing = window.setTimeout(closed, ink() ? 1500 : 450);   // the ink says when it has drained
+    }
+  }
+  // a keyboard "click" (detail 0) moves focus into the menu; a mouse click leaves it alone
+  btn.addEventListener('click', (e) => setOpen(btn.getAttribute('aria-expanded') !== 'true', e.detail === 0));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+    const typing = (e.target as HTMLElement)?.closest?.('input, textarea, select, [contenteditable]');
+    if (e.key === 'm' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) setOpen(btn.getAttribute('aria-expanded') !== 'true', true);
+  });
+  addEventListener('pointerdown', (e) => {
+    const el = e.target as Node;
+    if (btn.getAttribute('aria-expanded') === 'true' && !menu.contains(el) && !btn.contains(el)) setOpen(false);
+  });
+</script>
