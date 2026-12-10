@@ -74,6 +74,31 @@ html:not(.ink-cursor) .menu.open { clip-path: circle(150% at calc(16px + var(--m
 .feature-card .go svg { width: 22px; height: 22px; }
 .feature-card:hover .go { transform: translateX(4px); }
 .feature-card .go.merged { transform: scale(1.08); background-color: transparent; transition-delay: 0s, .12s; }
+/* When the ink joins it, the two drops coalesce: one damped squash (the ink follows the button's box,
+   so the ink rings with it). And the arrow is the ball-on-a-ramp of the mark: its shaft tips, a ball
+   rolls down it, knocks against the arrowhead, bounces back a little and settles. Leaving, the ramp
+   levels and the ball rolls back and fades. */
+.feature-card .go.merged { animation: coalesce .5s cubic-bezier(.3,.6,.3,1) both; }
+@keyframes coalesce {
+  0% { transform: scale(1, 1); }
+  22% { transform: scale(1.15, 1.02); }
+  44% { transform: scale(1.03, 1.12); }
+  64% { transform: scale(1.1, 1.06); }
+  82% { transform: scale(1.07, 1.09); }
+  100% { transform: scale(1.08, 1.08); }
+}
+.feature-card .go .ramp { transform-origin: 12px 12px; transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.feature-card .go.merged .ramp { transform: rotate(13deg); }
+.feature-card .go .ball { opacity: 0; transform: translateX(0); transition: transform .4s ease-in-out, opacity .3s .1s; }
+.feature-card .go.merged .ball { opacity: 1; animation: roll 1.1s .15s both; transition: opacity .15s .1s; }
+@keyframes roll {   /* down the ramp, gathering speed (gravity), into the arrowhead (it touches its arm at 6.7px), a bounce, rest */
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(.45, 0, .9, .6); }
+  52% { transform: translateX(6.5px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  68% { transform: translateX(5px); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  80% { transform: translateX(6.5px); animation-timing-function: cubic-bezier(.2, .6, .4, 1); }
+  89% { transform: translateX(6px); animation-timing-function: ease-in; }
+  100% { transform: translateX(6.5px); }
+}
 /* the blob has merged with it: once the ink has arrived, its own disc steps aside (two discs of the
    same colour with nearly the same edge show a light hairline where their antialiasing meets) */
 
@@ -96,6 +121,7 @@ html:not(.ink-cursor) .menu.open { clip-path: circle(150% at calc(16px + var(--m
 .post-row:hover { transform: scale(1.018); }
 .entry a:hover { transform: scale(1.022); }
 @media (prefers-reduced-motion: reduce) { .feature-art, .feature-card, .post-row, .entry a { transition: none; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .feature-card .go.merged, .feature-card .go.merged .ball { animation: none; } .feature-card .go .ramp { transition: none; transform: none !important; } .feature-card .go .ball { display: none; } }
 .recent .all { margin: 56px 0 0; text-align: center; }
 .recent .all a { font: 400 15px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 8px 4px; border-radius: 999px; }
 @media (max-width: 760px) { .post-row, .recent li.flip .post-row { grid-template-columns: 1fr; gap: 16px; } .recent li.flip .post-row .cover-box { order: 0; } }
