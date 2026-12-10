@@ -19,7 +19,8 @@ export const site = {
     mono: '"Roboto Mono Variable", "Roboto Mono", ui-monospace, monospace',
   },
   measure: { text: '38rem', wide: '880px' },
-  cursor: { wobble: 0.75, drag: 0.55, speed: 2 },
+  // the drop of water on glass everywhere (outback's client/sessile.js), with the numbers tuned for it
+  cursor: { wobble: 0.75, drag: 0.55, speed: 2, liquid: { fluid: 'everywhere', range: 90 } },
   icon: { svg: '/favicon.svg', png: '/apple-touch-icon.png' },
   preview: { image: '/og.png', siteName: 'Symmetry Break-in' },
   math: { font: 'stix2', macros: { R: '\\mathbb{R}', C: '\\mathbb{C}', Z: '\\mathbb{Z}' } },
