@@ -5,16 +5,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Cover from '../components/Cover.astro';
 import { getPosts } from '../posts.mjs';
-import { site, byline } from '../site.mjs';
+import { site, byline, vtName } from '../site.mjs';
 const [feature, ...rest] = await getPosts();
 ---
 <Page title={site.name} bodyClass="front">
   <Header big here="Home" />
   {feature && (
     <section class="feature">
-      <a class="feature-art" href={feature.url} tabindex="-1" aria-hidden="true"><Cover cover={feature.cover} /></a>
+      <a class="feature-art" href={feature.url} tabindex="-1" aria-hidden="true"><Cover cover={feature.cover} name={vtName(feature.id, 'c')} /></a>
       <a class="feature-card" href={feature.url} data-ink-surface>
-        <h2 data-lure>{feature.data.title}</h2>
+        <h2 data-lure style={`view-transition-name:${vtName(feature.id, 't')};view-transition-class:vt-title`}>{feature.data.title}</h2>
         {feature.data.subtitle && <p class="sub">{feature.data.subtitle}</p>}
         <p class="by">{byline(feature.data.date)} <span aria-hidden="true">•</span> {site.author.toUpperCase()}</p>
         <span class="go" aria-hidden="true" data-pull><svg viewBox="0 0 24 24"><g class="ramp"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle class="ball" cx="6" cy="9.4" r="1.7" fill="currentColor"/></g></svg></span>
@@ -28,9 +28,9 @@ const [feature, ...rest] = await getPosts();
         {rest.map((p, i) => (
           <li class:list={{ flip: i % 2 === 1 }}>
             <a class="post-row" href={p.url}>
-              <Cover cover={p.cover} />
+              <Cover cover={p.cover} name={vtName(p.id, 'c')} />
               <div>
-                <h3 data-lure>{p.data.title}</h3>
+                <h3 data-lure style={`view-transition-name:${vtName(p.id, 't')};view-transition-class:vt-title`}>{p.data.title}</h3>
                 {p.data.subtitle && <p class="sub">{p.data.subtitle}</p>}
                 <p class="by">{byline(p.data.date)} <span aria-hidden="true">•</span> {site.author.toUpperCase()}</p>
               </div>

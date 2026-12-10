@@ -7,10 +7,10 @@ const { big = false, here = '' } = Astro.props;
 const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
 ---
 <header class:list={['masthead', { big }]}>
-  <button class="home-mark" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-pull>
+  <button class="home-mark" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-pull style="view-transition-name:vt-mark">
     <Mark size={big ? 64 : 44} />
   </button>
-  {big ? <h1 class="name"><Wordmark /></h1> : <a class="name" href="/"><Wordmark /></a>}
+  {big ? <h1 class="name" style="view-transition-name:vt-name"><Wordmark /></h1> : <a class="name" href="/" style="view-transition-name:vt-name"><Wordmark /></a>}
   <nav id="site-menu" class="menu" aria-label="Site" data-ink-surface hidden>
     <ul>
       {nav.map(([label, href]) => <li><a href={href} aria-current={here === label ? 'page' : undefined}>{label}</a></li>)}

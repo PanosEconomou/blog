@@ -1,4 +1,7 @@
 // Site-wide settings for the blog.
+// a post's names for page transitions: its cover and title glide from a list into the post, and back
+export const vtName = (id, part) => `${part}-${String(id).replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+
 export const site = {
   name: 'Symmetry Break-in',
   url: 'https://blog.panos.wiki',
