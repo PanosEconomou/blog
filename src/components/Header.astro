@@ -66,6 +66,7 @@ const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
     if (menu.classList.contains('open')) return;
     clearTimeout(closing);
     menu.hidden = true; btn.classList.remove('closing');
+    if (!btn.matches(':hover')) btn.classList.remove('merged');   // the ink has left it
     btn.removeAttribute('data-lure'); btn.setAttribute('data-pull', '');   // engulfable again
   }
   addEventListener('outback:pool-gone', closed);
