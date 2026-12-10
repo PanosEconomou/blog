@@ -27,7 +27,7 @@ const [feature, ...rest] = await getPosts();
       <ol>
         {rest.map((p, i) => (
           <li class:list={{ flip: i % 2 === 1 }}>
-            <a class="post-row" href={p.url}>
+            <a class="post-row" href={p.url} data-go data-ink-surface>
               <Cover cover={p.cover} name={vtName(p.id, 'c')} />
               <div>
                 <h3 data-lure style={`view-transition-name:${vtName(p.id, 't')};view-transition-class:vt-title`}>{p.data.title}</h3>

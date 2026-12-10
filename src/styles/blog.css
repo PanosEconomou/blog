@@ -119,8 +119,25 @@ html:not(.ink-cursor) .menu.open { clip-path: circle(150% at calc(16px + var(--m
 .feature-art, .feature-card, .post-row, .entry a { transition: transform .45s cubic-bezier(.2,.75,.15,1); }
 .feature:has(.feature-art:hover, .feature-card:hover) :is(.feature-art, .feature-card) { transform: scale(1.012); }   /* one story, two links: they grow together */
 .post-row:hover { transform: scale(1.018); }
+/* a card you can open: over it the drop becomes a button (data-go), the card takes a faint wash, and
+   its cover answers: the ball in a generated cover hops once, a photo leans in a touch. (Cards are ink
+   surfaces, so the drop is drawn on the wash, not hidden under it.) */
+.post-row, .entry a { padding: 18px; margin: -18px; border-radius: calc(var(--radius-md) + 12px); transition: transform .45s cubic-bezier(.2,.75,.15,1), background-color .25s; }
+.post-row:hover, .entry a:hover { background-color: color-mix(in srgb, var(--wash) 45%, var(--paper)); }
+.cover.generated circle { transform-box: fill-box; transform-origin: 50% 100%; }
+:is(.post-row, .entry a):hover .cover.generated circle { animation: cover-hop .75s cubic-bezier(.3,.6,.3,1) .05s both; }
+@keyframes cover-hop {   /* up, a squash as it lands, a little second hop, rest */
+  0% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-16%) scale(.97, 1.04); }
+  55% { transform: translateY(0) scale(1.06, .93); }
+  70% { transform: translateY(-4%) scale(1, 1); }
+  85% { transform: translateY(0) scale(1.02, .98); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
+:is(.post-row, .entry a):hover img.cover { transform: scale(1.04); }
 .entry a:hover { transform: scale(1.022); }
-@media (prefers-reduced-motion: reduce) { .feature-art, .feature-card, .post-row, .entry a { transition: none; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .feature-art, .feature-card, .post-row, .entry a { transition: none; transform: none !important; } :is(.post-row, .entry a):hover .cover.generated circle { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .feature-card .go.merged, .feature-card .go.merged .ball { animation: none; } .feature-card .go .ramp { transition: none; transform: none !important; } .feature-card .go .ball { display: none; } }
 .recent .all { margin: 56px 0 0; text-align: center; }
 .recent .all a { font: 400 15px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 8px 4px; border-radius: 999px; }

@@ -36,7 +36,7 @@ for (const p of posts) {
         <ol>
           {posts.map((p) => (
             <li class="entry" data-title={`${p.data.title} ${p.data.subtitle || ''}`.toLowerCase()} data-text={p.text}>
-              <a href={p.url}>
+              <a href={p.url} data-go data-ink-surface>
                 <Cover cover={p.cover} class="thumb" name={vtName(p.id, 'c')} />
                 <div>
                   <h3 data-lure style={`view-transition-name:${vtName(p.id, 't')};view-transition-class:vt-title`}>{p.data.title}</h3>
