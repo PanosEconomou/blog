@@ -60,7 +60,7 @@ html:not(.ink-cursor) .menu.open { clip-path: circle(150% at calc(16px + var(--m
 .cover { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- the feature ---------- */
-.feature { position: relative; display: grid; justify-items: center; padding-bottom: 36px; }
+.feature { position: relative; display: grid; justify-items: center; padding-bottom: 36px; overflow-x: clip; }   /* the full-width art grows on hover: past the window's edge it is cut, not scrolled to */
 .feature-art { display: block; width: 100%; border: 0; }
 .feature-art .cover-box { height: clamp(300px, 40vw, 560px); }
 .feature-card {
