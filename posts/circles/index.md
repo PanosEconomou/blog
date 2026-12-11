@@ -3,7 +3,8 @@ title: The symmetries of a circle are a circle
 subtitle: And the cool things that happen when they're not
 date: 2026-12-10
 cover: ./sonika-agarwal-HoxjGj7R7hY-unsplash.jpg
-draft: true
+credit: Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/illustrations/circular-shapes-seamless-pattern-HoxjGj7R7hY)
+draft: false
 ---
 
 Take a circle that lives on your desk. If you swivel around on your chair and look back at it, I might have rotated it or not, yet you would have no way of telling if I did, just by looking at it.
@@ -18,7 +19,7 @@ Here, hold this for a second. It is a bag that you can collect all these rotatio
 
 It looks like another circle! No, seriously, hear me out! 
 
-![A seamless pattern of circular shapes in teal, brown, and light blue](https://images.unsplash.com/vector-1786810885946-a1f4eb4d1444?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D)
+![A seamless pattern of circular shapes in teal, brown, and light blue](./sonika-agarwal-HoxjGj7R7hY-unsplash.jpg  "Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/illustrations/circular-shapes-seamless-pattern-HoxjGj7R7hY)")
 
 ### What even is a circle? 
 
