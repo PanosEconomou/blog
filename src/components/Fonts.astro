@@ -1,13 +1,10 @@
 ---
 // The brand's fonts, served from the site: Gloock (titles), Spectral (text), Roboto Mono (code).
 import '@fontsource/gloock/400.css';
-import '@fontsource/spectral/400.css';
-import '@fontsource/spectral/400-italic.css';
-import '@fontsource/spectral/600.css';
-import '@fontsource/spectral/600-italic.css';
+import '../styles/spectral.css';   // the full font, for small caps and old-style figures
 import '@fontsource-variable/roboto-mono/wght.css';
 import gloock from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
-import spectral from '@fontsource/spectral/files/spectral-latin-400-normal.woff2?url';
+import spectral from '../fonts/spectral-regular.woff2?url';
 ---
 <link rel="preload" href={gloock} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={spectral} as="font" type="font/woff2" crossorigin />
