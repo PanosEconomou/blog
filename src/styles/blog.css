@@ -138,14 +138,14 @@ html:not(.ink-cursor) .menu.open { clip-path: circle(150% at calc(16px + var(--m
 img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
 :is(.post-row, .entry a):hover img.cover { transform: scale(1.04); }
 .entry a:hover { transform: scale(1.022); }
-/* walked to with the keyboard (j k, Tab): the same answer as under the pointer, with a soft ring */
+/* walked to with the keyboard (j k, Tab): the same answer as under the pointer */
 .post-row:focus-visible h3, .entry a:focus-visible h3, .feature-card:focus-visible h2 { color: var(--moss); }
 .feature-card:focus-visible .go { transform: translateX(4px); }
 .feature:has(.feature-card:focus-visible) :is(.feature-art, .feature-card) { transform: scale(1.012); }
 .post-row:focus-visible { transform: scale(1.018); }
 .entry a:focus-visible { transform: scale(1.022); }
 .post-row:focus-visible, .entry a:focus-visible { background-color: color-mix(in srgb, var(--wash) 45%, var(--paper)); }
-:is(.post-row, .entry a, .feature-card):focus-visible { outline: 2px solid color-mix(in srgb, var(--moss) 35%, transparent); outline-offset: 0; }
+:is(.post-row, .entry a, .feature-card):focus-visible { outline: none; }   /* the wash, the moss title and the lift say it's selected */
 :is(.post-row, .entry a):focus-visible .cover.generated circle { animation: cover-hop .75s cubic-bezier(.3,.6,.3,1) .05s both; }
 :is(.post-row, .entry a):focus-visible img.cover { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .feature-art, .feature-card, .post-row, .entry a { transition: none; transform: none !important; } :is(.post-row, .entry a):focus-visible .cover.generated circle { animation: none; } :is(.post-row, .entry a):hover .cover.generated circle { animation: none; } }
