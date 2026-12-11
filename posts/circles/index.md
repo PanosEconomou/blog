@@ -2,7 +2,7 @@
 title: The symmetries of a circle are a circle
 subtitle: And the cool things that happen when they're not
 date: 2026-12-10
-cover: ./sonika-agarwal-HoxjGj7R7hY-unsplash.jpg
+cover: ./sonika-agarwal-03uYt8Dia1U-unsplash.jpg
 credit: Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/illustrations/circular-shapes-seamless-pattern-HoxjGj7R7hY)
 draft: false
 ---
@@ -13,22 +13,28 @@ Any way you can transform a thing such that some property remains unchanged is c
 
 In this case, I transformed the circle behind your back by rotating it, and what remained unchanged was its shape.
 
-Here, hold this for a second. It is a bag that you can collect all these rotations in. If you reach inside, you can grab a rotation, throw it on the circle, and watch it turn some amount of degrees. You can find the 45, 63.89, 90 degree rotations, all the way to 360. 
+Here, hold this for a second. It is a bag that you can collect all these rotations in. If you reach inside, you can grab a rotation, throw it on the circle, and watch it turn some amount of degrees. You can find the $45^\circ$, $68.34^\circ$, $90^\circ$ degree rotations, all the way to $360^\circ$. 
 
 **So what is inside this bag?**
 
 It looks like another circle! No, seriously, hear me out! 
 
-### What even is a circle? 
+# What even is a circle? 
 
 This shoelace is just a string, but I can connect its edges to form a loop. You can clearly see that if I keep following the loop I will eventually revisit the point I started from. Turning this on its head, gives us a way to identify loops that aren’t made of shoelace.
 
 A circle, is then clearly a loop. But so is a square, a triangle, or any polygon. At this level, we have described what a topologist would say a circle is. All they care about is that one property.
 
-To a topologist, what’s in your bag is definitely a loop. In fact they’d try to convince you by asking you to pick an angle, say 3.2 degrees, and increasing it as much as you can. Inevitably, at some point you’d end up crossing 360 and then back to 3.2 degrees.
+## Loops
+
+To a topologist, what’s in your bag is definitely a loop. In fact they’d try to convince you by asking you to pick an angle, say $3.2^\circ$, and increasing it as much as you can. Inevitably, at some point you’d end up crossing $360^\circ$ and then back to $3.2^\circ$.
 
 In my opinion this is kind of lame. I mean, yes, the guy who says things like: “a mug is a donut” thinks that what’s in your bag is a circle, but that means very little to me because, for one thing, I prefer not to drink my coffee from a donut. 
 
 Can we do better?
 
-We are clearly missing some properties. Because a loop, perhaps needs some adjectives to separate circles from squares or other polygons. I like “smooth loop,” by which I really mean a loop with no corners. 
+## Smooth Loops
+
+Probably. I think we need to come up with some more properties. Because a loop, needs some adjectives to separate circles from squares or other polygons. I like “smooth loop,” by which I really mean a loop with no corners. 
+
+But we don't have a way to test if something like our collection of transformations has corners. Just like with the loop example, we need to come up with a "corner test" that we can easily carry out. For the loop, it was coming back to where we started. Turns out a pretty good test for corners uses velocity.
