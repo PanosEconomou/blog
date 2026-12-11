@@ -21,7 +21,7 @@ export const site = {
     text: '"Spectral", Georgia, serif',
     mono: '"Roboto Mono Variable", "Roboto Mono", ui-monospace, monospace',
   },
-  measure: { text: '38rem', wide: '880px' },
+  measure: { text: '41rem', wide: '880px' },
   // the drop of water on glass everywhere (outback's client/sessile.js), with the numbers tuned for it
   cursor: { wobble: 0.75, drag: 0.55, speed: 2, liquid: { fluid: 'everywhere', range: 90 } },
   icon: { svg: '/favicon.svg', png: '/apple-touch-icon.png' },

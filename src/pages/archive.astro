@@ -108,5 +108,12 @@ for (const p of posts) {
     if (t.closest('input, textarea, [contenteditable]')) return;
     e.preventDefault(); e.stopImmediatePropagation(); input.focus(); input.select();
   }, { capture: true });
-  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (input.value) { input.value = ''; run(); } else input.blur(); } });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { if (input.value) { input.value = ''; run(); } else input.blur(); }
+    if (e.key === 'Enter') {   // go to the first post still showing
+      const a = document.querySelector<HTMLAnchorElement>('.entry:not([hidden]) a[href]');
+      if (a) { e.preventDefault(); a.click(); }
+    }
+    if (e.key === 'ArrowDown') { const a = document.querySelector<HTMLAnchorElement>('.entry:not([hidden]) a[href]'); if (a) { e.preventDefault(); a.focus(); } }
+  });
 </script>

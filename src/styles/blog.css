@@ -12,7 +12,8 @@
 .fern-tint { fill: var(--fern-tint); } .ink { fill: var(--ink); } .paper { fill: var(--paper); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-body.blog { font: 400 19px/30px var(--font-text); }
+body.blog { font: 400 20px/32px var(--font-text); }   /* up from 19/30: a little more air */
+@media (max-width: 600px) { body.blog { font-size: 18px; line-height: 29px; } }
 .blog a { color: inherit; text-decoration: none; }
 
 /* ---------- wordmark and masthead ---------- */
