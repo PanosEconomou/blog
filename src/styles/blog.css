@@ -175,7 +175,6 @@ img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
 .post figcaption { font: 400 15px/22px var(--font-text); color: var(--mute); }
 .post .stmt { border-radius: var(--radius-md); }
 .post .stmt-label, .post .runin-label, .post .proof-label { font-family: var(--font-display); font-style: normal; font-weight: 400; color: var(--moss); }
-.post blockquote, .post .aside { border-color: var(--line-strong); }
 .more { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 64px auto 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .more a { display: grid; gap: 6px; font: 400 22px/1.2 var(--font-display); color: var(--ink); border: 0; }
 .more a b { font: inherit; }   /* the title: its own box, so it can glide into the next post's heading */
