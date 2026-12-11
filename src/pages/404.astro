@@ -9,8 +9,35 @@ import { site } from '../site.mjs';
   <Header />
   <main class="note post missing">
     <div class="cover-box small" data-ink-surface><svg class="cover generated" viewBox="0 0 1600 900" aria-hidden="true" set:html={covers[4]} /></div>
-    <header class="post-head"><h1>Nothing here</h1><p class="sub">The ball rolled off. That address doesn't lead to a post.</p></header>
-    <p><a href="/">Back to the front page</a></p>
+    <header class="post-head"><h1>Nothing here</h1><p class="sub">The ball rolled off. That address doesn’t lead to a post.</p></header>
+    <p class="back"><a href="/">Back to the front page</a></p>
   </main>
+  <script>
+    // and it does roll off: it teeters on the peak, rolls down the right ramp, flies off its end and
+    // drops out of the picture (units of the 1600×900 cover; the ramp is at 17°)
+    const ball = document.querySelector<SVGCircleElement>('.missing .cover circle.moss');
+    if (ball && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const S = Math.sin(17 * Math.PI / 180), C = Math.cos(17 * Math.PI / 180), G = 2400;
+      const x0 = 806, y0 = 377, L = 558;   // where it sits, and how far it rolls to the ramp's end
+      let t0 = 0, x = x0, y = y0;
+      const frame = (now: number) => {
+        t0 ||= now; const t = (now - t0) / 1000;
+        if (t < 0.7) {   // teetering
+          const k = Math.sin(t * 2 * Math.PI * 2.2) * 7 * (t / 0.7);
+          x = x0 + k * C; y = y0 + k * S;
+        } else {
+          const tr = t - 0.7, a = G * S * 0.72, T = Math.sqrt(2 * L / a);   // rolling (5/7 of g sin θ)
+          if (tr < T) { const s = a * tr * tr / 2; x = x0 + s * C; y = y0 + s * S; }
+          else {
+            const v = a * T, tf = tr - T;
+            x = x0 + L * C + v * C * tf; y = y0 + L * S + v * S * tf + G * tf * tf / 2;
+          }
+        }
+        ball.setAttribute('cx', x.toFixed(1)); ball.setAttribute('cy', y.toFixed(1));
+        if (y < 1000) requestAnimationFrame(frame);
+      };
+      setTimeout(() => requestAnimationFrame(frame), 500);
+    }
+  </script>
   <Footer />
 </Page>

@@ -6,7 +6,7 @@ export const site = {
   name: 'Symmetry Break-in',
   url: 'https://blog.panos.wiki',
   author: 'Pano',
-  tagline: "Hi, I'm Panos! I do physics and math!",
+  tagline: 'Hi, I’m Pano! I do physics and math!',
   notes: 'https://notes.panos.wiki',
   // the brand's colours as [light, dark]; outback's tokens get the same names everywhere
   palette: {
@@ -28,6 +28,13 @@ export const site = {
   preview: { image: '/og.png', siteName: 'Symmetry Break-in' },
   math: { font: 'stix2', macros: { R: '\\mathbb{R}', C: '\\mathbb{C}', Z: '\\mathbb{Z}' } },
 };
+
+// typographer's quotes for text that doesn't go through Markdown (titles, subtitles): ' and " curl
+// toward the word they belong to, and an apostrophe inside a word is always a closing one
+export const smart = (s = '') => s
+  .replace(/(\w)'(\w)/g, '$1’$2')
+  .replace(/(^|[\s([{“-])'/g, '$1‘').replace(/'/g, '’')
+  .replace(/(^|[\s([{‘-])"/g, '$1“').replace(/"/g, '”');
 
 // short dates in the brand's byline style: DEC 5, with the year when it isn't this year
 export function byline(date, { year = false } = {}) {

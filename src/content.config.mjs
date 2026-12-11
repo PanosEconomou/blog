@@ -5,13 +5,14 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { smart } from './site.mjs';
 
 export const collections = {
   posts: defineCollection({
     loader: glob({ base: './posts', pattern: '**/*.md', generateId: ({ entry }) => entry.replace(/\.md$/i, '').replace(/\/index$/i, '') }),
     schema: z.object({
-      title: z.string(),
-      subtitle: z.string().optional(),
+      title: z.string().transform(smart),
+      subtitle: z.string().transform(smart).optional(),
       date: z.coerce.date(),
       cover: z.string().optional(),
       draft: z.boolean().default(false),

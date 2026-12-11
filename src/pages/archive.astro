@@ -35,7 +35,7 @@ for (const p of posts) {
         <h2>{year}</h2>
         <ol>
           {posts.map((p) => (
-            <li class="entry" data-title={`${p.data.title} ${p.data.subtitle || ''}`.toLowerCase()} data-text={p.text}>
+            <li class="entry" data-title={`${p.data.title} ${p.data.subtitle || ''}`.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"')} data-text={p.text}>
               <a href={p.url} data-go data-ink-surface>
                 <Cover cover={p.cover} class="thumb" name={vtName(p.id, 'c')} />
                 <div>
@@ -87,7 +87,7 @@ for (const p of posts) {
     return vocab.get(e)!.some((w) => lev(w, term, max) <= max || (w.length > term.length && lev(w.slice(0, term.length), term, max) <= max));
   }
   function run() {
-    const q = input.value.trim().toLowerCase();
+    const q = input.value.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');   // the titles are curly, typing is straight
     const terms = q.split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const e of entries) {
@@ -100,6 +100,7 @@ for (const p of posts) {
     none.hidden = shown > 0; none.querySelector('span')!.textContent = input.value.trim();
   }
   input.addEventListener('input', run);
+  if (location.hash === '#search') { input.focus(); history.replaceState(null, '', location.pathname); }   // sent here by / from another page
   // / jumps to the search from anywhere on the page
   addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
