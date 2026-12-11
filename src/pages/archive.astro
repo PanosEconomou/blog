@@ -4,6 +4,7 @@ import Page from '../components/Page.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Cover from '../components/Cover.astro';
+import ListNav from '../components/ListNav.astro';
 import { summarize } from '#outback/summary';
 import { getPosts } from '../posts.mjs';
 import { site, byline, vtName } from '../site.mjs';
@@ -53,6 +54,7 @@ for (const p of posts) {
     <p class="none" id="none" hidden>Nothing matches “<span></span>”. The search looks through titles and the full text of every post.</p>
   </main>
   <Footer />
+  <ListNav items=".entry:not([hidden]) a[href]" back="#find" />
 </Page>
 
 <script>
@@ -110,9 +112,10 @@ for (const p of posts) {
   }, { capture: true });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { if (input.value) { input.value = ''; run(); } else input.blur(); }
-    if (e.key === 'Enter') {   // go to the first post still showing
+    if (e.key === 'Enter') {   // done typing: leave the box on the first post still showing; j k walk from there, Enter opens
+      e.preventDefault();
       const a = document.querySelector<HTMLAnchorElement>('.entry:not([hidden]) a[href]');
-      if (a) { e.preventDefault(); a.click(); }
+      a ? a.focus() : input.blur();
     }
     if (e.key === 'ArrowDown') { const a = document.querySelector<HTMLAnchorElement>('.entry:not([hidden]) a[href]'); if (a) { e.preventDefault(); a.focus(); } }
   });

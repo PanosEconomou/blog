@@ -4,6 +4,7 @@ import Page from '../components/Page.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Cover from '../components/Cover.astro';
+import ListNav from '../components/ListNav.astro';
 import { getPosts } from '../posts.mjs';
 import { site, byline, vtName } from '../site.mjs';
 const [feature, ...rest] = await getPosts();
@@ -42,4 +43,5 @@ const [feature, ...rest] = await getPosts();
     </section>
   )}
   <Footer />
+  <ListNav items=".feature-card, .post-row" />
 </Page>

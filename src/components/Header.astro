@@ -96,13 +96,13 @@ const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
     if (e.key === 'm' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) setOpen(btn.getAttribute('aria-expanded') !== 'true', true);
   });
   // Open, the menu is driven from the keyboard too, however it was opened: ↓ ↑ (or j k) move through
-  // its links, Home End (g G) jump to the ends, Tab stays inside it, Enter follows, Esc closes.
+  // its links (and → ← or l h, for the row of RSS and Notebook), Home End (g G) jump to the ends, Tab stays inside it, Enter follows, Esc closes.
   // These keys belong to the menu while it is open, so the page under it doesn't scroll.
   addEventListener('keydown', (e) => {
     if (btn.getAttribute('aria-expanded') !== 'true' || e.metaKey || e.ctrlKey || e.altKey) return;
     const links = [...menu.querySelectorAll<HTMLAnchorElement>('a[href]')];
     const at = links.indexOf(document.activeElement as HTMLAnchorElement);
-    const move: Record<string, number> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1, ArrowRight: 1, ArrowLeft: -1, Home: -99, g: -99, End: 99, G: 99 };
+    const move: Record<string, number> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1, ArrowRight: 1, l: 1, ArrowLeft: -1, h: -1, Home: -99, g: -99, End: 99, G: 99 };
     let to: number | null = null;
     if (e.key === 'Tab') to = at < 0 ? (e.shiftKey ? links.length - 1 : 0) : (at + (e.shiftKey ? -1 : 1) + links.length) % links.length;
     else if (e.key in move) {

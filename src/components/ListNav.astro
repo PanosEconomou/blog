@@ -1,0 +1,32 @@
+---
+// j k (or ↓ ↑) walk a page's list of posts: each press moves the focus to the next or previous one
+// and brings it into view; Enter opens it (it's a link); Esc lets go. The first press picks the
+// first post you can see. On the archive, Esc goes back to the search box.
+// These keys belong to the list here, so they don't scroll the page (client/keys.js) as well.
+const { items, back } = Astro.props as { items: string; back?: string };
+---
+<script is:inline define:vars={{ items, back }}>
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable], dialog, .menu, .legend')) return;
+    if (document.querySelector('.home-mark[aria-expanded="true"]')) return;   // the menu has the keys
+    const d = { j: 1, ArrowDown: 1, k: -1, ArrowUp: -1 }[e.key];
+    const list = [...document.querySelectorAll(items)].filter((el) => el.offsetParent);
+    if (e.key === 'Escape') {
+      if (!list.includes(document.activeElement)) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const b = back && document.querySelector(back);
+      b ? b.focus() : document.activeElement.blur();
+      return;
+    }
+    if (!d || !list.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const at = list.indexOf(document.activeElement);
+    const next = at < 0
+      ? list.find((el) => el.getBoundingClientRect().bottom > 80) ?? list[0]
+      : list[Math.max(0, Math.min(list.length - 1, at + d))];
+    next.focus({ preventScroll: true });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    next.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  }, { capture: true });
+</script>
