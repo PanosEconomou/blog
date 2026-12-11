@@ -19,8 +19,6 @@ Here, hold this for a second. It is a bag that you can collect all these rotatio
 
 It looks like another circle! No, seriously, hear me out! 
 
-![A seamless pattern of circular shapes in teal, brown, and light blue](./sonika-agarwal-HoxjGj7R7hY-unsplash.jpg  "Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/illustrations/circular-shapes-seamless-pattern-HoxjGj7R7hY)")
-
 ### What even is a circle? 
 
 This shoelace is just a string, but I can connect its edges to form a loop. You can clearly see that if I keep following the loop I will eventually revisit the point I started from. Turning this on its head, gives us a way to identify loops that aren’t made of shoelace.

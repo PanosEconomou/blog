@@ -6,7 +6,7 @@ export const site = {
   name: 'Symmetry Break-in',
   url: 'https://blog.panos.wiki',
   author: 'Pano',
-  tagline: 'Hi, I’m Pano! I do physics and math!',
+  tagline: 'Freshly baked, fun physics and math facts!',
   notes: 'https://notes.panos.wiki',
   // the brand's colours as [light, dark]; outback's tokens get the same names everywhere
   palette: {
