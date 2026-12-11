@@ -1,0 +1,11 @@
+---
+// A cover's credit (front matter `credit:`), [text](url) links allowed. Styled with the pictures'
+// credits in outback (styles/base.css: .credit): up the edge, or a small tag where there's no room.
+const { text = '', class: cls = '' } = Astro.props;
+const parts: { t: string; href?: string }[] = [];
+const re = /\[([^\]]+)\]\(\s*<?([^)\s>]+)>?\s*\)/g;
+let at = 0, m;
+while ((m = re.exec(text))) { if (m.index > at) parts.push({ t: text.slice(at, m.index) }); parts.push({ t: m[1], href: m[2] }); at = re.lastIndex; }
+if (at < text.length) parts.push({ t: text.slice(at) });
+---
+{text && <small class:list={['credit', cls]}>{parts.map((p) => p.href ? <a href={p.href} rel="noopener">{p.t}</a> : p.t)}</small>}

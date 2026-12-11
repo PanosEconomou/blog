@@ -13,6 +13,7 @@ export const collections = {
     schema: z.object({
       title: z.string().transform(smart),
       subtitle: z.string().transform(smart).optional(),
+      credit: z.string().optional(),   // the cover's credit: Photo by [Name](url) on [Unsplash](url)
       date: z.coerce.date(),
       cover: z.string().optional(),
       draft: z.boolean().default(false),

@@ -5,6 +5,7 @@ import Page from '../components/Page.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Cover from '../components/Cover.astro';
+import Credit from '../components/Credit.astro';
 import { getPosts } from '../posts.mjs';
 import { site, byline, vtName } from '../site.mjs';
 
@@ -24,7 +25,7 @@ const { Content } = await render(p);
       {p.data.subtitle && <p class="sub">{p.data.subtitle}</p>}
       <p class="by">{byline(p.data.date, { year: true })} <span aria-hidden="true">•</span> {site.author.toUpperCase()}</p>
     </header>
-    {!p.cover.fromBody && <figure class="post-cover"><Cover cover={p.cover} name={vtName(p.id, 'c')} /></figure>}   {/* a cover taken from the post is already in it */}
+    {!p.cover.fromBody && <figure class="post-cover"><Cover cover={p.cover} name={vtName(p.id, 'c')} /><Credit text={p.data.credit} /></figure>}   {/* a cover taken from the post is already in it */}
     <Content />
     <nav class="more" aria-label="More posts">
       {older && <a class="older" href={older.url}><span>Before</span><b style={`view-transition-name:${vtName(older.id, 't')};view-transition-class:vt-title`}>{older.data.title}</b></a>}
