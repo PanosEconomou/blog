@@ -3,7 +3,7 @@ title: The symmetries of a circle are a circle
 subtitle: And the cool things that happen when they're not
 date: 2026-12-10
 cover: ./sonika-agarwal-03uYt8Dia1U-unsplash.jpg
-credit: Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/illustrations/circular-shapes-seamless-pattern-HoxjGj7R7hY)
+credit: Photo by [Sonika Agarwal](https://unsplash.com/@sonika_agarwal) on [Unsplash](https://unsplash.com/)
 draft: false
 ---
 
@@ -32,6 +32,8 @@ To a topologist, what’s in your bag is definitely a loop. In fact they’d try
 In my opinion this is kind of lame. I mean, yes, the guy who says things like: “a mug is a donut” thinks that what’s in your bag is a circle, but that means very little to me because, for one thing, I prefer not to drink my coffee from a donut. 
 
 Can we do better?
+
+![Long exposure picture of a light travelling on a circle](jeremy-perkins-UgNjyPkphtU-unsplash.jpg "Photo by [Jeremy Perkins](https://unsplash.com/@jeremyperkins) on [Unsplash](https://unsplash.com/)")
 
 ## Smooth Loops
 
