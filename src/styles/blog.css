@@ -161,7 +161,8 @@ img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
 .post .post-head { text-align: center; margin-bottom: 32px; }
 .post .post-head h1 { margin: 0; font: 400 clamp(36px, 5vw, 48px)/1.08 var(--font-display); color: var(--ink); text-wrap: balance; letter-spacing: 0; }
 .post .post-cover { position: relative; margin: 0 auto 40px; max-width: var(--measure-wide); }
-.credit.tag { left: auto; right: 12px; top: 12px; bottom: auto; margin: 0; writing-mode: horizontal-tb; transform: none; padding: 4px 9px 5px; font-size: 12.5px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(4px); z-index: 2; }   /* the hero's art runs edge to edge: its credit sits in its corner */
+.credit.tag { position: absolute; z-index: 2; left: auto; right: 14px; bottom: auto; top: calc(clamp(300px, 40vw, 560px) - 14px); transform: translateY(-100%); margin: 0; writing-mode: horizontal-tb; white-space: nowrap; font: 400 11px/1 var(--font-text); letter-spacing: .06em; font-variant-caps: all-small-caps; color: var(--mute); padding: 4px 9px 5px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(4px); }   /* the hero's art runs edge to edge: its credit sits in its bottom-right corner, beside the card */
+@media (max-width: 700px) { .credit.tag { top: 12px; transform: none; } }   /* (on phones the card covers the art's foot: the top corner instead) */
 .post .post-cover .cover-box { aspect-ratio: 21 / 9; border-radius: var(--radius-md); }
 .post h2 { font: 400 28px/34px var(--font-display); margin-block: 44px 12px; }
 .post h3 { font: 400 21px/28px var(--font-display); font-style: normal; margin-block: 30px 8px; }
