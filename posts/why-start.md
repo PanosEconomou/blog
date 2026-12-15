@@ -1,11 +1,11 @@
 ---
-title: Why I'm starting this blog
-subtitle: What to expect, and how often
+title: Why I be startin this here blog
+subtitle: What to expect, an how often, if the wind be kind
 date: 2026-12-05
 ---
 
-*Sample post, so you can see the layout. Replace it with your first one.*
+*This be a sample post. Make it walk the plank when yer first real one be ready.*
 
-Some things are too finished for the notebook and too unfinished for a paper. This is where they go: a picture that finally made something click, a calculation that came out cleaner than it had any right to, a question I couldn't stop poking at.
+Arr. Some things be too finished for the captain's log and too unfinished for them fancy papers the scholars write. So they go here. A picture what finally made me head go click. A sum that came out cleaner than any sum got the right to. A question I keep pokin at with me hook, even after the cook says stop.
 
-Expect a post every couple of weeks, each one short enough to read with a coffee. There will be equations, but every one of them earns its place.
+I will be postin every couple of weeks, unless we be becalmed, or there be a mutiny. Each one short enough to read with yer grog. There be equations too. I counted them twice an got two different numbers, so do not ask me how many.
