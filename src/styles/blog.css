@@ -195,6 +195,9 @@ img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
 .archive { width: min(900px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 48px 0 72px; }
 .archive-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px 24px; margin-bottom: 24px; }
 .archive-head h1 { margin: 0; font: 400 clamp(40px, 5vw, 56px)/1 var(--font-display); color: var(--ink); }
+.archive-head .back { justify-self: end; align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font: 400 16px/1 var(--font-text); color: var(--ink); cursor: pointer; }
+.archive-head .back[hidden] { display: none; }
+.archive-head .back kbd { font: 500 12px/1 var(--font-mono); padding: 3px 7px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--mute); }
 .find { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash); color: var(--mute); }
 .find:focus-within { border-color: var(--moss); }
 .find svg { width: 20px; height: 20px; flex: none; }
