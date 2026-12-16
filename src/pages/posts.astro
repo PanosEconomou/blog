@@ -24,7 +24,7 @@ for (const p of posts) {
   <main class="archive">
     <header class="archive-head">
       <h1>Posts</h1>
-      <button class="back" type="button" hidden>Back <kbd>Esc</kbd></button>
+      <button class="back" type="button" hidden data-pull aria-label="Back (Esc)" title="Back (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="cross"><path d="M7.2 7.2l9.6 9.6M16.8 7.2l-9.6 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g><circle class="ball" cx="12" cy="3.6" r="1.6" fill="currentColor"/></svg></button>
       <label class="find" data-ink-surface>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input id="find" type="search" placeholder="Search posts" autocomplete="off" aria-label="Search posts" />

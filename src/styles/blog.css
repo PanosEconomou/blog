@@ -195,9 +195,20 @@ img.cover { transition: transform .6s cubic-bezier(.2,.75,.15,1); }
 .archive { width: min(900px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 48px 0 72px; }
 .archive-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px 24px; margin-bottom: 24px; }
 .archive-head h1 { margin: 0; font: 400 clamp(40px, 5vw, 56px)/1 var(--font-display); color: var(--ink); }
-.archive-head .back { justify-self: end; align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; font: 400 16px/1 var(--font-text); color: var(--ink); cursor: pointer; }
+.archive-head .back { justify-self: end; align-self: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--moss); color: var(--on-accent); cursor: pointer; transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .15s; }
 .archive-head .back[hidden] { display: none; }
-.archive-head .back kbd { font: 500 12px/1 var(--font-mono); padding: 3px 7px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--mute); }
+.archive-head .back svg { width: 22px; height: 22px; overflow: visible; }
+/* the hero's button, as a close: merged with the ink it coalesces the same way, and the X rocks
+   like a seesaw while a ball runs from one side to the other along its top, then both settle */
+.archive-head .back.merged { background-color: transparent; animation: coalesce .5s cubic-bezier(.3,.6,.3,1) both; transition-delay: 0s, .12s; }
+.archive-head .back .cross { transform-origin: 12px 12px; }
+.archive-head .back .ball { opacity: 0; transition: opacity .25s; }
+.archive-head .back.merged .cross { animation: rock 1.2s .1s cubic-bezier(.45,.05,.4,1) both; }
+.archive-head .back.merged .ball { opacity: 1; animation: run 1.2s .1s cubic-bezier(.45,.05,.4,1) both; transition: opacity .15s .05s; }
+@keyframes rock { 0% { transform: none; } 18% { transform: rotate(-14deg); } 48% { transform: rotate(12deg); } 72% { transform: rotate(-6deg); } 88% { transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes run { 0% { transform: none; } 24% { transform: translate(-5px, 1.4px); } 54% { transform: translate(5px, 1.2px); } 77% { transform: translate(-2.4px, .5px); } 91% { transform: translate(.8px, 0); } 100% { transform: none; } }
+.archive-head .back:focus-visible { outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .archive-head .back.merged, .archive-head .back.merged .cross, .archive-head .back.merged .ball { animation: none; } }
 .find { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash); color: var(--mute); }
 .find:focus-within { border-color: var(--moss); }
 .find svg { width: 20px; height: 20px; flex: none; }
