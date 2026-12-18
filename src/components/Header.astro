@@ -4,7 +4,7 @@ import Wordmark from './Wordmark.astro';
 import { site } from '../site.mjs';
 // big: the home page masthead (name centred); otherwise a slim bar. The mark is the menu button.
 const { big = false, here = '' } = Astro.props;
-const nav = [['Home', '/'], ['Archive', '/archive'], ['About', '/about']];
+const nav = [['Home', '/'], ['Posts', '/posts'], ['About', '/about']];
 ---
 <header class:list={['masthead', { big }]}>
   <button class="home-mark" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-pull style="view-transition-name:vt-mark">

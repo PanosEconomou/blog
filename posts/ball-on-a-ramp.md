@@ -1,35 +1,37 @@
 ---
-title: The ball on the ramp
-subtitle: Why the first problem in mechanics is the logo
+title: The ball on the plank
+subtitle: Why the first problem of mechanics be on our flag
 date: 2026-12-02
 ---
 
-*Sample post showing what the blog can render: inline and display maths, a definition, a proof, a list and a commutative diagram.*
+*Sample post, showin all the treasure this blog can carry: maths in the line, maths on its own, a definition, a proof, a list, an a picture with arrows what go round in a square.*
 
-A ball of mass $m$ rests on a ramp tilted by an angle $\theta$. Gravity pulls straight down with force $mg$, the ramp pushes back along its normal, and what is left over points along the slope:
+A cannonball of mass $m$ sits on a plank tilted by an angle $\theta$. The first mate says the angle be in degrees. The navigator says radians. They be fightin about it still. Gravity pulls the ball straight down with force $mg$, the plank pushes back, an whatever be left over points down the slope:
 
 $$
 F_\parallel = mg\sin\theta, \qquad a = g\sin\theta .
 $$
 
-**<u>Definition:</u>** A *symmetry* of a system is a transformation that leaves its equations of motion unchanged.
+I asked where the $m$ went in the second one. Nobody would tell me. I think the bosun took it.
 
-On a flat floor, sliding the ball sideways is a symmetry. Tilt the floor and it isn't anymore: the slope picks out a direction, and the ball rolls that way.
+**<u>Definition:</u>** A *symmetry* be when ye do somethin to a thing an the thing does not notice.
 
-***Proof:*** that the tilted floor has no translation symmetry along the slope: the potential energy $V = mg\,x\sin\theta$ changes with $x$.
+On a flat deck ye can slide the cannonball sideways an it be none the wiser. Tilt the deck an it notices right quick, an off it rolls toward whichever side the ship be leanin. Usually onto me foot.
+
+***Proof:*** that a tilted deck got no slidin symmetry: the potential energy $V = mg\,x\sin\theta$ changes when $x$ changes. I do not know what $x$ be. But the proof seems very sure of itself, so I trust it.
 
 $$
 \begin{equation}\tag*{$\Box$}\end{equation}
 $$
 
-The same story in a picture:
+Same story, in a picture with arrows. Ye can go round the square either way an end up in the same place, which be more than I can say for our map:
 
 $$
-\xymatrix{ \text{flat floor} \ar[r]^{\text{tilt}} \ar[d]_{\text{shift}} & \text{ramp} \ar[d]^{\text{roll}} \\ \text{flat floor} \ar[r]_{\text{tilt}} & \text{ramp} }
+\xymatrix{ \text{flat deck} \ar[r]^{\text{tilt}} \ar[d]_{\text{slide}} & \text{plank} \ar[d]^{\text{roll}} \\ \text{flat deck} \ar[r]_{\text{tilt}} & \text{plank} }
 $$
 
-Three things worth noticing:
+Three things worth noticin:
 
-1. The acceleration doesn't depend on $m$.
-2. At $\theta = 0$ every position is an equilibrium.
-3. At $\theta \neq 0$ there are none.
+1. The cannonball rolls the same whatever it weighs. The big ones an the little ones land on me foot just as fast.
+2. At $\theta = 0$ the ball stays wherever ye put it. Every spot be a good spot.
+3. At $\theta \neq 0$ there be no good spot. I checked them all. Took me the whole night watch.

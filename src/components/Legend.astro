@@ -116,10 +116,10 @@ const scenes: Record<string, string> = {
   }, { capture: true });
   legend.addEventListener('animationend', (e) => (e.target as HTMLElement).classList?.remove('hit'));
 
-  // / anywhere: the search lives on the archive, so go there and start typing
+  // / anywhere: the search lives on Posts, so go there and start typing (Esc there comes back)
   addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || isOpen) return;
     if ((e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]') || document.getElementById('find')) return;
-    e.preventDefault(); location.href = '/archive/#search';
+    e.preventDefault(); location.href = '/posts/#search';
   });
 </script>

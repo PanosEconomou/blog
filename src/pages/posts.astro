@@ -19,11 +19,12 @@ for (const p of posts) {
   years.at(-1).posts.push({ ...p, blurb: summarize(p.body || '', 300), text: words(`${p.data.title} ${p.data.subtitle || ''} ${p.body || ''}`) });
 }
 ---
-<Page title={`Archive · ${site.name}`} description={`Every post on ${site.name}, newest first.`}>
-  <Header here="Archive" />
+<Page title={`Posts · ${site.name}`} description={`Every post on ${site.name}, newest first.`}>
+  <Header here="Posts" />
   <main class="archive">
     <header class="archive-head">
-      <h1>Archive</h1>
+      <h1>Posts</h1>
+      <button class="back" type="button" hidden data-pull aria-label="Back (Esc)" title="Back (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="cross"><path d="M7.2 7.2l9.6 9.6M16.8 7.2l-9.6 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g><circle class="ball" cx="12" cy="3.6" r="1.6" fill="currentColor"/></svg></button>
       <label class="find" data-ink-surface>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <input id="find" type="search" placeholder="Search posts" autocomplete="off" aria-label="Search posts" />
@@ -102,7 +103,12 @@ for (const p of posts) {
     none.hidden = shown > 0; none.querySelector('span')!.textContent = input.value.trim();
   }
   input.addEventListener('input', run);
-  if (location.hash === '#search') { input.focus(); history.replaceState(null, '', location.pathname); }   // sent here by / from another page
+  // Sent here by / from another page: the search is ready, and Esc (or Back) returns you there.
+  const back = document.querySelector<HTMLButtonElement>('.archive-head .back')!;
+  const cameBySlash = location.hash === '#search';
+  const goBack = () => (history.length > 1 ? history.back() : (location.href = '/'));
+  if (cameBySlash) { input.focus(); history.replaceState(null, '', location.pathname); back.hidden = false; }
+  back.addEventListener('click', goBack);
   // / jumps to the search from anywhere on the page
   addEventListener('keydown', (e) => {
     if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -111,7 +117,7 @@ for (const p of posts) {
     e.preventDefault(); e.stopImmediatePropagation(); input.focus(); input.select();
   }, { capture: true });
   input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (input.value) { input.value = ''; run(); } else input.blur(); }
+    if (e.key === 'Escape') { if (cameBySlash) { e.preventDefault(); goBack(); } else if (input.value) { input.value = ''; run(); } else input.blur(); }
     if (e.key === 'Enter') {   // done typing: leave the box on the first post still showing; j k walk from there, Enter opens
       e.preventDefault();
       const a = document.querySelector<HTMLAnchorElement>('.entry:not([hidden]) a[href]');

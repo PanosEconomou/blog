@@ -6,3 +6,13 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# the posts page used to be called the archive
+[[redirects]]
+  from = "/archive"
+  to = "/posts"
+  status = 301
+[[redirects]]
+  from = "/archive/*"
+  to = "/posts/:splat"
+  status = 301
