@@ -39,4 +39,8 @@ Can we do better?
 
 Probably. I think we need to come up with some more properties. Because a loop, needs some adjectives to separate circles from squares or other polygons. I like “smooth loop,” by which I really mean a loop with no corners. 
 
-But we don't have a way to test if something like our collection of transformations has corners. Just like with the loop example, we need to come up with a "corner test" that we can easily carry out. For the loop, it was coming back to where we started. Turns out a pretty good test for corners uses velocity.
+But we don't have a way to test if something like our collection of transformations has corners. Just like with the loop example, we need to come up with a "corner test" that we can easily carry out. For the loop, it was coming back to where we started. Let's think about zooming in.
+
+If you drop the shoelace on the floor, pick a point at random, the more you zoom in around the point, the more the string looks flat around it. Had this point been at the edge of a corner this would not be the case. The more you zoom in around the edge of a corner, the more cornery it looks like. So we can be confident that the point we chose is not at a corner if upon zooming in, the more flat the region aroudn it looks like.
+
+So to check if the loop in your bag has corners we just need to know two things: how to zoom around a point, and what flat looks like. 
