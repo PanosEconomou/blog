@@ -27,7 +27,7 @@ A circle, is then clearly a loop. But so is a square, a triangle, or any polygon
 
 ## Loops
 
-To a topologist, what’s in your bag is definitely a loop. In fact they’d try to convince you by asking you to pick an angle, say $3.2^\circ$, and increasing it as much as you can. Inevitably, at some point you’d end up crossing $360^\circ$ and then back to $3.2^\circ$.
+To a topologist, what’s in your bag is definitely a loop. In fact they’d try to convince you by asking you to pick an angle, say $3.2^\circ$, and increasing it as much as you can. Inevitably, at some point you’d end up crossing $360^\circ$ and then back to $3.2^\circ$ after visiting all the angles.
 
 In my opinion this is kind of lame. I mean, yes, the guy who says things like: “a mug is a donut” thinks that what’s in your bag is a circle, but that means very little to me because, for one thing, I prefer not to drink my coffee from a donut. 
 
